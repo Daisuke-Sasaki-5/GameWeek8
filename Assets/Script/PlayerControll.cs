@@ -102,15 +102,15 @@ public class PlayerControll : MonoBehaviour
 
         float currentMoveSpeed = isRunning ? runSpeed : walkSpeed;
 
+        // 移動ベクトル
         Vector3 move = transform.right * h + transform.forward * v;
-        characterController.Move(move * currentMoveSpeed * Time.deltaTime);
+        move *= currentMoveSpeed;
 
         // ジャンプ処理
         if (characterController.isGrounded)
         {
             // 地面についたらジャンプ解除
-            if (velocity.y < 0) velocity.y = groundGravity;
-            isJump = false;
+            velocity.y = -1f; 
 
             // Spaceキーでジャンプ
             if (Input.GetKeyDown(KeyCode.Space))
@@ -118,10 +118,20 @@ public class PlayerControll : MonoBehaviour
                 velocity.y = JumpPower;
                 isJump = true;
             }
+            else
+            {
+                isJump = false;
+            }
+        }
+        else
+        {
+            velocity.y += gravity * Time.deltaTime;
         }
 
-            velocity.y += gravity * Time.deltaTime;
-            characterController.Move(velocity * Time.deltaTime);
+        // 重力
+        //velocity.y += gravity * Time.deltaTime;
+        Vector3 total = move + velocity;
+        characterController.Move(total * Time.deltaTime);
 
             // アニメーション切り替え
             float animSpeed = 0f;
@@ -142,11 +152,11 @@ public class PlayerControll : MonoBehaviour
             animator.SetFloat("Speed", animSpeed);
     }
 
-        private void LateUpdate()
+    private void LateUpdate()
     {
         checkTImer += Time.deltaTime;
 
-        if(checkTImer >= 0.1) // 0.1秒ごとに判定
+        if (checkTImer >= 0.1) // 0.1秒ごとに判定
         {
             Vector3 delta = transform.position - lastPlayerPos;
             float speed = delta.magnitude / checkTImer;
@@ -159,5 +169,16 @@ public class PlayerControll : MonoBehaviour
             lastPlayerPos = transform.position;
             checkTImer = 0;
         }
+    }
+
+    public void Bounce(float power)
+    {
+        velocity.y = power;
+        isJump = true ;
+    }
+
+    public void ResetVelocity()
+    {
+        velocity = Vector3.zero;
     }
 }
