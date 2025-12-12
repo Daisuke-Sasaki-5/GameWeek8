@@ -3,8 +3,15 @@ using UnityEngine;
 
 public class PlayerFallReset : MonoBehaviour
 {
+    public static PlayerFallReset Instance;
+
     // プレイヤーが落ちた時、スタート地点に戻す
     [SerializeField] private Transform respawnPoint;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -32,5 +39,11 @@ public class PlayerFallReset : MonoBehaviour
                 other.transform.rotation = respawnPoint.rotation;
             }
         }
+    }
+
+    // チェックポイント変更時に呼び出す関数
+    public void SetCheckPoint(Transform checkPoint)
+    {
+        respawnPoint = checkPoint;
     }
 }
