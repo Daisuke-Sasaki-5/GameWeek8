@@ -7,7 +7,7 @@ public class FloorGroop : MonoBehaviour
     [Header("°‚ªŒ©‚¦‚Ä‚¢‚éŠÔ")]
     public float visibleTime = 2f;
 
-    [Header("°‚ªŒ©‚¦‚Ä‚éŠÔ")]
+    [Header("°‚ªÁ‚¦‚Ä‚éŠÔ")]
     public float invibleTime = 2f;
 
     private Renderer[] rends;
